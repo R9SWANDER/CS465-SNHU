@@ -29,8 +29,8 @@ export class UserData {
         return this.http.get<User>(this.baseUrl + '/users/' + userName);
     }
     
-    updateUser(formData: User): Observable<User> {
-        return this.http.put<User>(this.baseUrl + '/users/' + formData.userName, formData);
+    updateUserRole(userName: string, role: string): Observable<User> {
+        return this.http.put<User>(this.baseUrl + '/users/' + userName + '/role', { role });
     }
     
     deleteUser(userName: string): Observable<User> {

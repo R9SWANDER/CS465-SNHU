@@ -13,6 +13,10 @@ const userSchema = new mongoose.Schema({
         required: true,
         unique: true
     },
+    role: {
+        type: String,
+        required: true
+    },
     hash: String,
     salt: String,
 });
@@ -37,7 +41,8 @@ userSchema.methods.generateJWT = function() {
     { // Payload for our JSON Web Token 
         _id: this._id, 
         email: this.email, 
-        userName: this.userName 
+        userName: this.userName,
+        role: this.role
     },  
     process.env.JWT_SECRET, //SECRET stored in .env file 
     { expiresIn: '1h' });   

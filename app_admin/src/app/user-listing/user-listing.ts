@@ -102,6 +102,10 @@ export class UserListing implements OnInit {
     return this.authenticationService.isLoggedIn();
   }
 
+  public isAdmin() {
+    return this.authenticationService.isAdmin();
+  }
+
   public addUser(): void {
     this.router.navigate(['add-user']);
   }

@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { User } from '../models/user';
 import { Authentication } from '../services/authentication';
 import { Subscription } from 'rxjs';
+import { UserData } from '../services/user-data';
 
 @Component({
   imports: [CommonModule],
@@ -25,6 +26,7 @@ export class UserLine implements OnInit {
   constructor(
     private router: Router, 
     private authenticationService: Authentication,
+    private userData: UserData,
     private cdr: ChangeDetectorRef
   ) { }
     
@@ -40,16 +42,41 @@ export class UserLine implements OnInit {
 
   }
 
-  // Edit user button router
-  public editUser(user: User): void {
-    localStorage.removeItem('userName');
-    localStorage.setItem('userName', user.userName);
-    this.router.navigate(['edit-user']);
+ public promoteUser(user: User): void {
+    this.userData.updateUserRole(user.userName, 'admin')
+    .subscribe({
+      next: () => {
+        user.role = 'admin';
+        this.cdr.detectChanges();
+      },
+      error: (error: any) => {
+        console.error('Failed to Promote User', error);
+        alert('Could not promote user, please try again.');
+      }
+    });
+ }
+
+ public demoteUser(user: User): void {
+    this.userData.updateUserRole(user.userName, 'user')
+      .subscribe({
+        next: () => {
+          user.role = 'user';
+          this.cdr.detectChanges();
+        },
+        error: (error: any) => {
+          console.error('Failed to Demote User', error);
+          alert('Could not demote user. Please try again.');
+        }
+      });
   }
 
   // Login check router
   public isLoggedIn() { 
     return this.authenticationService.isLoggedIn(); 
+  }
+
+  public isActive(userName: string) {
+    return this.authenticationService.isActive(userName);
   }
 
   // Delete user button router

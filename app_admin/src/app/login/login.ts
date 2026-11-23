@@ -21,7 +21,6 @@ export class Login {
 
   credentials = {
     userName: '',
-    //email: '',
     password: ''
   };
 

@@ -68,14 +68,32 @@ export class Authentication {
       return false; 
     } 
   } 
+
+  public isAdmin(): boolean {
+    if (this.isLoggedIn()) {
+      if (this.getCurrentUser().role == 'admin') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public isActive(userName: string): boolean {
+    if (this.getCurrentUser().userName == userName) {
+      return true;
+    }
+    else {
+      return false;
+    }
+  }
  
   // Retrieve the current user. This function should only be called  
   // after the calling method has checked to make sure that the user 
   // isLoggedIn.  
   public getCurrentUser(): User { 
     const token: string = this.getToken(); 
-    const { email, userName } = JSON.parse(atob(token.split('.')[1])); 
-    return { email, userName } as User; 
+    const { email, userName, role } = JSON.parse(atob(token.split('.')[1])); 
+    return { email, userName, role } as User; 
   }
   // Login method that leverages the login method in tripDataService 
   // Because that method returns an observable, we subscribe to the  

@@ -62,6 +62,7 @@ const usersAddUser = async(req, res) => {
     const newUser = new User({
         userName: req.body.userName,
         email: req.body.email,
+        role: 'user',
     });
 
     newUser.setPassword(req.body.password);
@@ -91,7 +92,8 @@ const usersUpdateUser = async(req, res) => {
             { // update
                 name: req.body.name,
                 email: req.body.email,
-                password: req.body.password
+                password: req.body.password,
+                role: req.body.role
             },
         )
         .exec();
@@ -112,6 +114,34 @@ const usersUpdateUser = async(req, res) => {
     }
 
 };
+
+// PUT: /users/:userName/role - updates only the role of a user
+const usersUpdateRole = async (req, res) => {
+    // Basic validation
+    if (!req.body.role || !['user', 'admin'].includes(req.body.role)) {
+        return res
+            .status(400)
+            .json({ message: 'Role must be either "user" or "admin"' });
+    }
+
+    const q = await Model
+        .findOneAndUpdate(
+            { 'userName': req.params.userName },   
+            { $set: { role: req.body.role } },     
+            { new: true }                          
+        )
+        .exec();
+
+    if (!q) {
+        return res
+            .status(404)
+            .json({ message: 'User not found' });
+    } else {
+        return res
+            .status(200)
+            .json(q);
+    }
+}
 
 const usersDeleteUser = async(req, res) => {
     const q = await Model
@@ -142,5 +172,6 @@ module.exports = {
     usersFindByName,
     usersAddUser,
     usersUpdateUser,
-    usersDeleteUser
+    usersDeleteUser,
+    usersUpdateRole
 };

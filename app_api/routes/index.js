@@ -82,4 +82,8 @@ router
     .put(authenticateJWT, usersController.usersUpdateUser)
     .delete(authenticateJWT, usersController.usersDeleteUser);
 
+router
+    .route('/users/:userName/role')
+    .put(authenticateJWT, usersController.usersUpdateRole);
+
 module.exports = router;
